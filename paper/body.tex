@@ -1,0 +1,221 @@
+\Study{《动物园规则怪谈》的规范相容性与逃生可达性}{Norm Consistency and Conditional Reachability in the Zoo Rules}
+\begin{abstract}
+游客迷路并与同伴失散后，怎样才能活着离园？本文考察一条经饮料店、狮区假山和狮区门口出园的路线。成立的关键是蓝衣员工确实接应、白狮恢复四头并齐吼、出口可通行。本文以《动物园规则怪谈》九份正文为语料，将 97 条编号规则及一项序言指令编码为 182 个条件分支。对独立布尔动作语义，本文证明了基于成对触发的相容性检验的可靠性与完备性，得到 14 个有向动作冲突和两对相反的来源陈述。若只允许整条移除，则使任意角色在每种观测下均有合规计划的最小删除数为 6。对游客救援过程，本文给出一项基于白狮计数的局部修订。额外等待总量至多为 $b$ 轮时，响应图上的最坏到达步数恰为 $7+b$。若仅假设两处等待均会结束，则每条轨迹最终到达园外，但不存在统一的有限步数上界。全部核心命题均由 Lean 4 核验。
+\end{abstract}
+\keywords{规范逻辑；相容性检验；顶点覆盖；不完全信息；可达性；Lean 4}
+
+\section{问题与语料}
+在 V10 的救援场景中，所有白狮开始吼叫且蓝衣员工已在场，可以立即离开吗？若数量曾超过四头，V11 又要求等到恢复四头。设数量从五头直接降至三头，则“未超过四头”与“恢复四头”具有不同真值。文本没有断言该转移会发生。构造这一反事实场景，可以检验条款是否足以规定行动。
+
+本文区分三个问题。第一，单条指令是否存在触发且可履行的情形？第二，多份告示共同生效时是否可能要求互斥动作？第三，在给定环境响应假设后，局部合规是否保证最终到达出口？对前两项采用条件规范语义，对第三项引入有限阶段的非确定转移系统。
+
+底本为档案馆所收录的九份正文\cite{zoo}。早期版本\cite{old}仅用于版本辨识。各文件按内部次序编号，另记门外序言的隐蔽要求为 A00。下表中 S 组作用于蓝衣、红衣和园长三个具体角色。作者留言与问答提供解释背景，不计入规则总数。
+\begin{center}
+\begin{tabular}{@{}llrr@{\qquad}llrr@{}}
+\toprule
+代号 & 文件 & 编号 & 分支 & 代号 & 文件 & 编号 & 分支\\
+\midrule
+V & 游客守则 & 15 & 36 & R & 海洋馆员工 & 12 & 23\\
+B & 动物园员工 & 15 & 28 & S & 保安便签 & 5 & 11\\
+A & 门口告示 & 5 & 11 & D & 园长文件 & 15 & 30\\
+N & 拾到的纸条 & 9 & 11 & H & 客房遗纸 & 12 & 18\\
+I & 馆内告示 & 9 & 14 & & 合计 & 97 & 182\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{条件规范与完备检验}
+\subsection{动作和陈述的分离}
+借鉴输入输出逻辑对条件与规范结论的区分\cite{io}，设 $K$ 为观察原子集，$A$ 为动作集，$v:K\to\{0,1\}$ 为观察，$p\subseteq A$ 为本次决策的计划。一个分支 $r$ 包含角色范围、正负条件 $P_r,N_r$、义务 $M_r$、禁止 $F_r$、许可及正反陈述。当角色匹配且
+\[
+ \bigwedge_{x\in P_r}\bigl(v(x)=1\bigr),\qquad
+ \bigwedge_{y\in N_r}\bigl(v(y)=0\bigr)
+\]
+时该分支激活。记固定角色和观察下全部激活分支为 $E$。合规要求
+\[
+ M=\bigcup_{r\in E}M_r\subseteq p,\qquad
+ F=\bigcup_{r\in E}F_r,\qquad p\cap F=\varnothing .
+\]
+许可本身不导出必须行为。例如 I07 的交谈许可不排除拒绝交谈。来源陈述仅用来比较相同命题的极性，不能将 H11 所称的出口直接当作可到达的地点。
+
+\begin{theorem}[相容性与见证]
+存在合规计划当且仅当 $M\cap F=\varnothing$。若存在，$M$ 是按集合包含关系最小的计划。
+\end{theorem}
+\begin{proof}
+同时位于 $M$ 与 $F$ 的动作必须属于且不属于 $p$。反之，若二者不交，则 $p=M$ 即为见证，且每个合规计划都包含它。
+\end{proof}
+
+\subsection{为什么成对检验足够}
+若分支 $r,s$ 可由同一角色同时激活，把 $P_r\cup P_s$ 中的原子设为真，其余全设为假。原先成立的负条件不可能属于这个并集，因此两行在新观察下仍然激活。反过来，这一特定赋值成功就直接给出了共同触发的见证。
+
+\begin{theorem}[检验的完备性]
+对每个具体角色、每种布尔观察都存在合规计划，当且仅当不存在共同可触发的有序分支对 $(r,s)$ 及动作 $a\in M_r\cap F_s$。
+\end{theorem}
+\begin{proof}
+若找到三元组，则其见证观察违反定理 1 的必要条件。若某次决策无解，取 $a\in M\cap F$，分别从两个并集中取得产生义务和禁止的分支。上述正条件并集构造保证这两个分支可被筛查程序命中。
+\end{proof}
+
+定理的量词顺序允许计划随观察改变。在动作相互独立的假设下，此判据对任意有限规则表成立。若加入几何距离、物理互斥或跨时刻的资源守恒关系，该判据本身不再充分。因而下节计数不代表故事中实际发生冲突的频率。
+
+\section{冲突结构与最小删除}
+同一编号可拆分为多行。扫描以义务编号、禁止编号、动作三元组报告结果。以下各行仅给出共同触发条件的主要部分，机器检验采用完整条件。
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lllX@{}}
+\toprule
+义务方 & 禁止方 & 动作 & 共同触发情形\\
+\midrule
+V02 & A05 & 取左路 & 猿区呈双路且有兔，同时执行门告路线\\
+V10 & A02 & 赴狮区 & 迷路失散后蓝衣响应，且已读门告\\
+V10 & V11 & 离开狮区 & 曾超数，当前不足四头且齐吼，有蓝衣接应\\
+V14 & A02 & 赴狮区 & 危险无法自行排除且求助无门\\
+A01 & V07 & 入馆 & 在门口看见海洋馆并已读门告\\
+A01 & N04 & 入馆 & 读过门告，在入口确认馆内无人\\
+A01 & I01 & 入馆 & 读过门告，在入口确认馆内有人\\
+A01 & H03 & 更换制服 & 门口领穿黑衣意味着改变衣着\\
+A05 & V08 & 喂兔 & 曾按地图行动，在兔区尚未喂条\\
+A05 & V09 & 交出票条 & 已经承担持续持条义务\\
+A05 & V02 & 取右路 & 与首行共用触发场景，动作方向相反\\
+N05 & I02 & 食用山羊肉 & 读完馆告、未见工作人员且准备进食\\
+D08 & D14 & 离开办公室 & 违规后十三小时禁足期内发生停电\\
+D10 & D14 & 离开办公室 & 禁足期内沙发出现异常玩具\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+十四个有向冲突涉及十三对无序编号。相反的同名陈述还有两对，分别为 A05 与 H11 对猿区出口的主张，以及 I09 与 V06 对海洋馆存在性的主张。后两对不进入动作冲突图。
+
+\begin{theorem}[整条删除的最优值]
+以同一编号的全部分支为不可分割的删除单位，恢复全部单步决策相容性最少需要删除六个编号。
+\end{theorem}
+\begin{proof}
+以编号为顶点，忽略方向后每个冲突给出一条边。删除编号不会改变保留行的触发条件。由定理 2，剩余表处处有解等价于所删编号覆盖每条边。集合
+\[
+ \{\mathrm{A01,A05,A02,V11,N05,D14}\}
+\]
+给出可行覆盖。另一方面，A01/N04、A05/V08、V10/V11、V14/A02、N05/I02、D08/D14 是六条端点互不相交的边。每条至少需要一个不同端点，得到下界。
+\end{proof}
+此最优值描述整体删除代价。直接删除 V11 会丢失数量警示，因此构造游客策略时采用局部修订。
+
+\section{局部反例与时间边界}
+\subsection{门口三元组与兔区的唯一单条修复}
+固定游客位于海洋馆门口且读过门外告示。设 $e$ 表示入馆，$o$ 表示馆内有人。A01、I01、N04 的关键约束是
+\[
+ e,\qquad o\Rightarrow\neg e,\qquad \neg o\Rightarrow\neg e .
+\]
+两种占用状态都无解。若只撤 A01，可在空馆外等候；只撤 I01，可在有人时入馆并按门告换装；只撤 N04，可在无人时入馆并换装。每个真子集都存在某种状态及计划，故不可满足性在此量词顺序下极小。若在跨过门槛之后才首次获知 I01，则需另建信息模型。
+
+兔区采用固定观察。游客读过门告、曾按地图行动，在兔区听到异常笑声，已负持条义务且未喂条。A05 同时要求喂兔和交出票条，V08 禁止前者，V09 禁止后者。在这三条中仅撤一条时，唯一有效的选择是撤 A05；撕条并持有给出见证。这一结果无须判定整份门告的真假。
+
+\subsection{时长约束的算术精化}
+以入馆日零点为原点，设整数 $t$ 为入馆分钟，$r$ 为读完告示时已经停留的分钟数，$d$ 为总停留时长，$z$ 表示受过接待。入馆前的许可单独判断。对 I01 的接待分支及 I03、I04，采用严格时间端点，可行性等价于
+\[
+ \begin{aligned}
+ &r\le d,\quad z\Rightarrow d=r,\\
+ &t<960\Rightarrow d\le30,\qquad t>961\Rightarrow d\ge240 .
+ \end{aligned}
+\]
+其中接待后立即离开解释为读完当分钟离馆。消去 $d$，得到存在可行时长的充要条件
+\[
+ (t<960\Rightarrow r\le30)\ \land\
+ (t>961\land z\Rightarrow r\ge240).
+\]
+若 $z$ 为假且 $r=0$，恰有 16:00 和 16:01 两个整数分钟允许任意停留时长。两端均包含等号时，空档消失。16:02 起受接待者若四小时内提前读完告示则无解；在第 240 分钟读完即可立即离开。这一空档并不构成入馆许可。
+
+\section{可辨识性与白狮计数}
+只依赖观察的策略无法在同一信息集内选择两个不同动作\cite{games}。设蓝衣在场且全部白狮正在吼叫。按恢复四头意味着解除滞留的解释，四头时应撤离，五头时应报告并等候。若只凭吼声，且历史也无法区分这两种场景，则不存在共同合规的计划。若将触发语读为至少四头，且当步禁离立即生效，则四头时也不能走。后续采用严格超数读法。
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+当前观测 & 此前超数滞留 & 修订前的本次决策\\
+\midrule
+五头 & 否 & V11 优先，通报并等待，禁止离开。\\
+四头 & 任意 & 齐吼并确认蓝衣后跟随离开。\\
+三头 & 否 & 在其余条件固定的测试中，离开计划合规。\\
+三头 & 是 & 旧的滞留义务持续，与 V10 的撤离指令冲突。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+设 $Q$ 表示观察到恰好四头，$X$ 表示观察到超数，$H$ 表示此前超数导致的滞留。保留 $H\land\neg Q$ 的等待义务，为 V10 的撤离分支增加 $Q$，并在救援点规定 $\neg Q$ 时继续等待、禁止离开。此处为本文提出的修订。
+
+\begin{theorem}[修订后的决策]
+修订后的完整 V 组在每个布尔观察下均有合规计划。若已处于救援点、白狮齐吼、蓝衣在场，且 $Q\Rightarrow\neg X$，则对任意合规计划 $p$，
+\[
+ \mathrm{leaveLions}\in p \quad\Longleftrightarrow\quad Q .
+\]
+\end{theorem}
+\begin{proof}
+修订前 V 组的冲突表仅有 V10/V11 的离开动作，修订后表为空，由定理 2 得存在性。若 $Q$ 为假，新增禁止项排除撤离。若 $Q$ 为真，自洽性排除超数，修订的 V10 强制离开。其他同时激活的条款仍可附加其余义务。
+\end{proof}
+该定理中的数量是游客看到的数量。若感知被系统性干扰，无法从命题中的 $Q$ 推出真实狮群恰有四头。
+
+\section{救援策略的最坏步数}
+起点为违反前九条之一、迷路并与同行者失散的游客。假定此前已按 V09 在兔区撕下票条，并在离园前保持持有。为同时满足对一刻钟端点的两种解释，要求到最近饮料店的用时小于十五分钟。员工条款 B10、B11 只检验配合动作，不足以推出员工必然出现。
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}clXl@{}}
+\toprule
+秩 & 阶段 & 指定策略的主要动作 & 后继秩\\
+\midrule
+7 & 寻店 & 在时限内到达最近的饮料店 & 6\\
+6 & 告知 & 向蓝衣售货员说明，忽略黑衣搭话 & 5\\
+5 & 护送 & 随蓝衣经工作通道前往狮区 & 4\\
+4 & 等候 & 躲在假山后，等待齐吼并观察数量 & 4，3，2\\
+3 & 超数 & 向狮区员工报告并等待恢复四头 & 3，2\\
+2 & 四头 & 确认齐吼、核对蓝衣，离开狮区 & 1\\
+1 & 会合 & 警惕曾走散的同伴，立即出园 & 0\\
+0 & 园外 & 终止 & 无\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+采用 V 组作为行动依据。上表各阶段预设的观察下，指定策略对初始 V 组及修订版均合规。环境从图中选择后继，具体动作接受合法性检验；图的边不因其他合规动作而改变。每条救援边均假设可以保全生命，且允许从超数直接恢复到四头。若出口关闭、颜色伪装或狮群从五头跌至三头，则不能直接使用以下结论。
+
+\begin{theorem}[精确到达界]
+若秩 4 和 3 的自环合计至多使用 $b$ 次，指定策略保证在 $7+b$ 次转移内到达园外。任何策略都不能保证在 $6+b$ 步内到达。
+\end{theorem}
+\begin{proof}
+给状态赋值为其秩加剩余预算。正常转移使秩至少减一，等待消耗一份预算，故每一步该自然数都严格递减\cite{graph}。每个非终点均有后继，逐步归纳得到上界。环境可在秩 4 用尽 $b$ 轮等待，再经过超数状态，使每次正常转移只减少一个秩单位，从而实现下界。步数以转移计，不以分钟计。
+\end{proof}
+
+\section{无界等待与结论的边界}
+若取消总预算，仍需区分每次等待有限与允许永久停滞。将已到达园外的轨迹以终点自环补成无限序列，记 $\mathrm{Stay}(q)$ 表示从某一步起阶段恒为 $q$。
+
+\begin{theorem}[两种永久停滞]
+对响应图中的每条无限轨迹 $\rho$，有
+\[
+ \bigl(\exists i,\ \rho_i=\mathrm{outside}\bigr)
+ \ \Longleftrightarrow\
+ \neg\mathrm{Stay}(\mathrm{quiet})\land\neg\mathrm{Stay}(\mathrm{excess}) .
+\]
+即使右端成立，也不存在覆盖所有此类路径的统一有限到达界。
+\end{theorem}
+\begin{proof}
+在轨迹所取的有限秩集合中选出一个最小值及其出现时刻。此后秩不能下降，同秩转移只出现在等候、超数和园外三个阶段，且必为自环。因此轨迹最终恒处于其中之一。终点不可逆，等价式成立。对任意给定界 $d$，在假山后额外等待 $d$ 轮，再直接进入四头阶段，于第 $d+6$ 步出园，否定统一上界。
+\end{proof}
+
+进一步，环境可依次给出商店、蓝衣、假山，随后永不发出齐吼信号。指定策略每一步合规却无法出园。在该环境中，即使策略可以依赖步数，也无法保证对所有路径实现合规且成功。此反例把告示的规范效力与环境的履约能力分离。作者问答讨论自我认同和纸条对观察的影响\cite{zoo}，本文没有据此增加无条件保命的转移。
+
+\section{证明索引与可复现性}
+在项目根目录执行 \texttt{lake build}，再运行 \texttt{lake exe audit}。工程只依赖 Lean 4.36.0 标准库。规则的自然语言解释仍须人工审定；周期排班等事项作为动作契约保留，不主张已构造完整园区模拟器。
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+模块 & 主要核验对象（省略命名空间）\\
+\midrule
+Semantics、Joint & \texttt{coverage}、\texttt{row\_witness}、\texttt{satisfiable\_iff}、\texttt{all\_views\_iff}\\
+Scan、Repair & \texttt{scan\_exact}、\texttt{reports\_exact}、\texttt{at\_least\_six\_distinct}\\
+Conflicts、Clock & \texttt{door\_minimal}、\texttt{rabbit\_repair}、\texttt{strict\_gap}、\texttt{shop\_iff}\\
+Protocol & \texttt{revised\_satisfiable}、\texttt{departure\_iff}、\texttt{inclusive\_blocks\_four}\\
+Rescue、Fair & \texttt{escape}、\texttt{optimal}、\texttt{exit\_iff\_fair}、\texttt{no\_uniform\_fair\_bound}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\begin{thebibliography}{9}
+\bibitem{zoo} 十六椰子（A 岛 phKeaLx）. \href{https://rule-wiki.wikidot.com/zoo-rule}{动物园规则怪谈}. No.44880434，规则怪谈档案馆，第 37 版，2025-08-12，正文、留言及问答. CC BY-SA 3.0.
+\bibitem{old} 规则怪谈档案馆. \href{https://rule-wiki.wikidot.com/old:zoo}{动物园规则怪谈（旧）}. No.44820505.
+\bibitem{io} Makinson D., van der Torre L. \href{https://doi.org/10.1023/A:1017599526096}{Constraints for Input/Output Logics}. \emph{Journal of Philosophical Logic} 30, 155--185, 2001.
+\bibitem{games} Chatterjee K., Doyen L., Henzinger T. A., Raskin J.-F. \href{https://lmcs.episciences.org/1094}{Algorithms for Omega-Regular Games with Imperfect Information}. \emph{Logical Methods in Computer Science} 3(3:4), 2007.
+\bibitem{graph} Fijalkow N., ed. \href{https://doi.org/10.1017/9781009500678}{Games on Graphs: From Logic and Automata to Algorithms}. Cambridge University Press, 2026, ch. 1, lemma 1.2.
+\end{thebibliography}

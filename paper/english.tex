@@ -1,0 +1,223 @@
+\Study{Finding a Way Out of the Zoo Alive}{Rule Consistency and Conditional Reachability in Zoo Rules}
+\begin{abstract}
+How can a lost visitor separated from their companions leave the zoo alive? We study a route through a drinks stand, the artificial rocks in the lion enclosure, and the enclosure gate. It depends on a response from staff in blue, a return to exactly four white lions all roaring, and a usable exit. We encode the nine documents of \emph{Zoo Rules} as 182 conditional branches covering 97 numbered rules and one instruction in a preamble. Under independent Boolean action semantics, we prove a pairwise consistency test sound and complete. It identifies 14 directed action conflicts and two pairs of opposing factual claims. With only whole rules removable, six deletions are necessary and sufficient to admit a compliant plan for every role and observation. We propose a local amendment based on counting the lions. With at most $b$ extra rounds of waiting, the exact worst-case time to exit on the response graph is $7+b$ transitions. If both waits eventually end but share no time budget, every run reaches the outside, yet there is no uniform finite bound. Lean 4 verifies all central propositions.
+\end{abstract}
+\keywords{deontic logic, consistency checking, vertex cover, imperfect information, reachability, Lean 4}
+
+\section{Question and source documents}
+In the rescue described by V10, every white lion has begun to roar and an employee in blue is present. May the visitor leave immediately? If the count previously exceeded four, V11 also requires waiting for the count to return to four. Suppose the count falls directly from five to three. The conditions \emph{no more than four} and \emph{back to four} then have different truth values. The story does not assert that this transition occurs. The counterfactual tests whether the text sufficiently determines what to do.
+
+Can each instruction be triggered and fulfilled in some situation? Can different notices, if jointly binding, require incompatible actions? Given assumptions about the environment's response, does compliance at every step guarantee eventual arrival at the exit? We use conditional norms for the first two questions and a nondeterministic transition system with finitely many phases for the third.
+
+Our source consists of the nine documents in the archived text \cite{zoo}. An earlier version \cite{old} serves only to distinguish editions. Numbers follow the order within each document. A00 denotes the unnumbered secrecy requirement outside the aquarium. In the table, S applies to staff in blue, staff in red, and the director. The author's comments and answers inform interpretation and are excluded from the count.
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrr@{\qquad}llrr@{}}
+\toprule
+ID & Document & Rules & Branches & ID & Document & Rules & Branches\\
+\midrule
+V & Visitor rules & 15 & 36 & R & Aquarium staff & 12 & 23\\
+B & Zoo staff & 15 & 28 & S & Guard's note & 5 & 11\\
+A & Entrance notice & 5 & 11 & D & Director's file & 15 & 30\\
+N & Found note & 9 & 11 & H & Guest room note & 12 & 18\\
+I & Interior notice & 9 & 14 & & Total & 97 & 182\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Conditional norms and a complete test}
+\subsection{Distinguishing actions from claims}
+Following the distinction between conditions and normative outputs in input/output logic \cite{io}, let $K$ be a set of observation atoms, $A$ a set of actions, $v:K\to\{0,1\}$ an observation, and $p\subseteq A$ a plan for one decision. A branch $r$ specifies a role scope, positive and negative conditions $P_r,N_r$, obligations $M_r$, prohibitions $F_r$, permissions, and positive and negative claims. It is active when the role matches and
+\[
+ \bigwedge_{x\in P_r}\bigl(v(x)=1\bigr),\qquad
+ \bigwedge_{y\in N_r}\bigl(v(y)=0\bigr).
+\]
+Let $E$ be the active branches for a fixed role and observation. Compliance requires
+\[
+ M=\bigcup_{r\in E}M_r\subseteq p,\qquad
+ F=\bigcup_{r\in E}F_r,\qquad p\cap F=\varnothing .
+\]
+Permission alone entails no obligation. For example, I07 permits a conversation but leaves the visitor free to decline. We compare the polarity of claims about the same proposition. The exit mentioned in H11 cannot thereby be treated as reachable.
+
+\begin{theorem}[Consistency and a witness]
+A compliant plan exists if and only if $M\cap F=\varnothing$. When it exists, $M$ is the least compliant plan under inclusion.
+\end{theorem}
+\begin{proof}
+An action in both $M$ and $F$ would have to belong and fail to belong to $p$. Conversely, if the sets are disjoint, $p=M$ is a witness and every compliant plan contains it.
+\end{proof}
+
+\subsection{Why pairwise testing suffices}
+If branches $r,s$ can be active simultaneously for one role, set exactly the atoms in $P_r\cup P_s$ to true. No atom required to be false in the original observation can belong to that union. Both branches therefore remain active. Conversely, success on this assignment directly witnesses joint activation.
+
+\begin{theorem}[Completeness of the test]
+A compliant plan exists for every concrete role and every Boolean observation if and only if there is no jointly activatable ordered pair $(r,s)$ with an action $a\in M_r\cap F_s$.
+\end{theorem}
+\begin{proof}
+Given such a triple, the witnessing observation violates the necessary condition of Theorem 1. Conversely, if a decision admits no plan, take $a\in M\cap F$ and choose the branches imposing the obligation and prohibition from the respective unions. The union of positive conditions constructed above ensures that the scan finds this pair.
+\end{proof}
+
+The quantifier order allows the plan to depend on the observation. With independent actions the criterion holds for any finite rule table. Adding geometric distances, physical exclusions, or conservation of resources across time may invalidate sufficiency. The counts below consequently say nothing about how often visitors encounter conflicts in the story.
+
+\section{Conflict structure and minimum deletion}
+A numbered rule may span several rows. The scan reports triples consisting of the requiring rule, the prohibiting rule, and the disputed action. The table summarizes the principal joint triggers. The machine check uses the full conditions.
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}lllX@{}}
+\toprule
+Requires & Forbids & Action & Joint trigger\\
+\midrule
+V02 & A05 & Turn left & Two paths and rabbits in the ape area while following the entrance notice.\\
+V10 & A02 & Go to the lions & A blue employee responds after separation and loss of direction. The entrance notice has been read.\\
+V10 & V11 & Leave the lions & After an excess, fewer than four remain. All roar and a blue escort is present.\\
+V14 & A02 & Go to the lions & A danger cannot be resolved and help is unavailable.\\
+A01 & V07 & Enter aquarium & The aquarium is visible at the door and its notice has been read.\\
+A01 & N04 & Enter aquarium & After reading the notice, the visitor finds the aquarium empty.\\
+A01 & I01 & Enter aquarium & After reading the notice, the visitor finds the aquarium occupied.\\
+A01 & H03 & Change uniform & Putting on the black uniform at the door changes one's clothing.\\
+A05 & V08 & Feed rabbits & In the rabbit area after following the map, the strip has yet to be fed.\\
+A05 & V09 & Give up strip & The ongoing obligation to hold the strip has begun.\\
+A05 & V02 & Turn right & Same setting as the first row, opposite direction.\\
+N05 & I02 & Eat goat meat & The visitor has read the interior notice, seen no staff, and chosen to eat.\\
+D08 & D14 & Leave office & A blackout during the thirteen hours of confinement after a breach.\\
+D10 & D14 & Leave office & An anomalous toy appears on the sofa during confinement.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The fourteen directed conflicts involve thirteen unordered rule pairs. Two further pairs make opposing claims about the same proposition. A05 and H11 disagree about an exit in the ape area, and I09 and V06 disagree about whether the aquarium exists. Neither pair enters the action conflict graph on this basis.
+
+\begin{theorem}[Optimal whole-rule deletion]
+If all branches of one numbered rule must be removed together, restoring consistency for every single decision requires a minimum of six rule deletions.
+\end{theorem}
+\begin{proof}
+Take rule identifiers as vertices and forget edge orientations. Deletion leaves the activation conditions of surviving branches unchanged. By Theorem 2, the remaining table admits plans everywhere exactly when the deleted vertices cover all edges. One such cover is
+\[
+ \{\mathrm{A01,A05,A02,V11,N05,D14}\}.
+\]
+Conversely, A01/N04, A05/V08, V10/V11, V14/A02, N05/I02, and D08/D14 are six edges with disjoint endpoints. Each requires a distinct deleted endpoint, proving the lower bound.
+\end{proof}
+This optimum measures the cost of wholesale deletion. Removing V11 would sacrifice the headcount warning, so we use a local amendment for the visitor policy.
+
+\section{Local counterexamples and time boundaries}
+\subsection{The doorway triple and a unique repair in the rabbit area}
+Fix a visitor who stands at the aquarium entrance and has read the outside notice. Write $e$ for entering and $o$ for occupancy. The essential constraints of A01, I01, and N04 are
+\[
+ e,\qquad o\Rightarrow\neg e,\qquad \neg o\Rightarrow\neg e .
+\]
+Neither occupancy value admits a plan. Remove A01 and the visitor can wait outside an empty aquarium. Remove I01 and the visitor can enter an occupied aquarium and change as instructed. Remove N04 and the visitor can enter an empty aquarium and change. Every proper subset has a witnessing state and plan, establishing minimal unsatisfiability under that quantifier order. Learning I01 only after crossing the threshold would require a different information model.
+
+In the rabbit area we hold the observation fixed. The visitor has read the entrance notice, followed the map, heard unusual laughter, incurred a duty to retain the strip, and has yet to feed it to a rabbit. A05 requires both feeding a rabbit and surrendering the strip. V08 prohibits the former and V09 the latter. Of the three possible single deletions, only removing A05 restores consistency. Tearing off and holding the strip witnesses compliance. The conclusion does not require a verdict on the truth of the entire entrance notice.
+
+\subsection{Arithmetic refinement of duration constraints}
+Measure the integer entry minute $t$ from midnight on the day of entry. Let $r$ be the minutes spent inside by the time the visitor finishes reading, $d$ the total duration, and $z$ the indicator that staff received the visitor. We assess permission to enter separately. For the reception branch of I01 together with I03 and I04, strict time endpoints give the following characterization of feasibility.
+\[
+ \begin{aligned}
+ &r\le d,\quad z\Rightarrow d=r,\\
+ &t<960\Rightarrow d\le30,\qquad t>961\Rightarrow d\ge240 .
+ \end{aligned}
+\]
+Immediate departure after reception means leaving in the very minute reading ends. Eliminating $d$ gives the necessary and sufficient condition for some feasible duration.
+\[
+ (t<960\Rightarrow r\le30)\ \land\
+ (t>961\land z\Rightarrow r\ge240).
+\]
+If $z$ is false and $r=0$, exactly two integer entry minutes, 16:00 and 16:01, permit every duration. Including equality at both endpoints closes this gap. A visitor entering from 16:02 onward who is received by staff and finishes reading in under four hours faces incompatible obligations. Finishing at minute 240 permits immediate departure. The gap supplies no permission to enter.
+
+\section{Distinguishability and the white lion count}
+An observation-based policy cannot prescribe distinct actions within a single information set \cite{games}. Suppose an employee in blue is present and all white lions are roaring. On the reading that a return to four releases the visitor, four calls for departure and five for reporting and waiting. If the visitor has only the sound of roaring and the history also fails to distinguish these scenes, no single plan complies in both. Reading the trigger as \emph{at least four} with immediate effect would prohibit departure even at four. We use a strict excess in what follows.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+Count & Held after excess & Decision before amendment\\
+\midrule
+Five & No & V11 takes priority. Report and wait. Departure is forbidden.\\
+Four & Either & Follow the escort out after all roar and the uniform is verified.\\
+Three & No & With other test conditions fixed, the departure plan complies.\\
+Three & Yes & The prior hold persists and conflicts with V10's departure order.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Let $Q$ mean that exactly four are observed, $X$ that an excess is observed, and $H$ that a prior excess imposed a hold. We retain the duty to wait under $H\land\neg Q$, add $Q$ to the departure branch of V10, and require continued waiting while prohibiting departure at the shelter whenever $\neg Q$. This amendment is our proposal.
+
+\begin{theorem}[Decision after amendment]
+The amended visitor rules admit a compliant plan at every Boolean observation. At the shelter, if all lions roar, an employee in blue is present, and $Q\Rightarrow\neg X$, every compliant plan $p$ satisfies
+\[
+ \mathrm{leaveLions}\in p \quad\Longleftrightarrow\quad Q .
+\]
+\end{theorem}
+\begin{proof}
+The initial visitor rules yield only one conflict, between V10 and V11 over departure. The amended scan yields none, so existence follows by Theorem 2. When $Q$ is false the new prohibition rules out leaving. When $Q$ is true coherence excludes an excess and amended V10 requires departure. Other active rules may impose additional duties.
+\end{proof}
+The theorem concerns the number the visitor sees. If perception is systematically distorted, $Q$ need not imply that there are actually four lions.
+
+\section{Worst-case length of the rescue}
+The visitor has broken one of the first nine rules, become lost, and lost contact with companions. Assume that the visitor has already torn off the map strip under V09 in the rabbit area and retains it until leaving the zoo. To satisfy both readings of the quarter-hour deadline, the nearest drinks stand must be reached in less than fifteen minutes. Staff rules B10 and B11 let us check cooperative actions without establishing that staff must appear.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}clXl@{}}
+\toprule
+Rank & Phase & Principal actions of the policy & Next rank\\
+\midrule
+7 & Search & Reach the nearest drinks stand before the deadline. & 6\\
+6 & Report & Tell the vendor in blue and ignore remarks from anyone in black. & 5\\
+5 & Escort & Follow the blue employee along the staff passage to the lions. & 4\\
+4 & Wait & Hide behind the artificial rocks, wait for all lions to roar, and count them. & 4, 3, 2\\
+3 & Excess & Tell enclosure staff and wait for the count to return to four. & 3, 2\\
+2 & Four & Verify the roar and the blue uniform, then leave the enclosure. & 1\\
+1 & Reunion & Remain wary of formerly separated companions and leave the zoo immediately. & 0\\
+0 & Outside & Stop. & None\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Visitor rules govern the policy. At the observations stipulated for each phase, it complies with both the initial and amended rules. The environment chooses successors from the graph. Actions undergo compliance checks, but choosing other compliant actions leaves the available edges unchanged. We assume each rescue transition preserves life and allow a direct return from an excess to four. A closed exit, deceptive uniform colors, or a fall from five to three would take us outside the following result.
+
+\begin{theorem}[Sharp reachability bound]
+If the self-loops at ranks 4 and 3 are used at most $b$ times in total, the policy guarantees arrival outside within $7+b$ transitions. No policy can guarantee arrival within $6+b$ transitions.
+\end{theorem}
+\begin{proof}
+Assign each state its rank plus the remaining budget. A normal transition decreases rank by at least one, while waiting consumes one budget unit. This natural number strictly decreases at each step \cite{graph}. Every nonterminal state has a successor, giving the upper bound by induction. The environment may exhaust all $b$ waiting rounds at rank 4 and then visit the excess phase. Every normal transition then decreases the rank by exactly one, attaining the lower bound. The unit of measurement is a transition. Its duration in minutes is unspecified.
+\end{proof}
+
+\section{Unbounded waiting and the scope of the result}
+Without a shared budget we must still distinguish waits that eventually end from permanent stalling. Extend completed runs to infinite sequences by repeating the terminal state. Write $\mathrm{Stay}(q)$ if the phase remains $q$ from some step onward.
+
+\begin{theorem}[Two ways to stall permanently]
+For every infinite run $\rho$ of the response graph,
+\[
+ \bigl(\exists i,\ \rho_i=\mathrm{outside}\bigr)
+ \ \Longleftrightarrow\
+ \neg\mathrm{Stay}(\mathrm{quiet})\land\neg\mathrm{Stay}(\mathrm{excess}) .
+\]
+Even among runs satisfying the right-hand side, no uniform finite bound on arrival exists.
+\end{theorem}
+\begin{proof}
+Choose a minimum attained rank and an index at which it occurs. The rank cannot decrease thereafter. Equal-rank transitions are self-loops found only in the waiting, excess, and outside phases. Thus the run eventually remains in one of these three phases. Arrival outside is irreversible, proving the equivalence. For any proposed bound $d$, wait $d$ extra rounds behind the rocks, then move directly to four lions. The visitor exits at step $d+6$, refuting the proposed bound.
+\end{proof}
+
+The environment may in particular provide the stand, the blue employee, and the shelter, then withhold the collective roar forever. The policy complies at each step yet never reaches the exit. Even a policy that knows the step index cannot guarantee both compliance and success on all such runs. The counterexample distinguishes the authority of a notice from the environment's capacity to deliver what it promises. The author's answers discuss self-recognition and how the strip might affect observation \cite{zoo}. We do not infer an unconditional life-saving transition from these remarks.
+
+\section{Proof index and reproducibility}
+In the repository root, run \texttt{lake build} and then \texttt{lake exe audit}. The project uses only the Lean 4.36.0 standard library. The interpretation of natural language remains open to human review. Recurring schedules are represented as action obligations. The model does not simulate the entire zoo.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Modules & Principal results (namespaces omitted)\\
+\midrule
+Semantics, Joint & \texttt{coverage}, \texttt{row\_witness}, \texttt{satisfiable\_iff}, \texttt{all\_views\_iff}\\
+Scan, Repair & \texttt{scan\_exact}, \texttt{reports\_exact}, \texttt{at\_least\_six\_distinct}\\
+Conflicts, Clock & \texttt{door\_minimal}, \texttt{rabbit\_repair}, \texttt{strict\_gap}, \texttt{shop\_iff}\\
+Protocol & \texttt{revised\_satisfiable}, \texttt{departure\_iff}, \texttt{inclusive\_blocks\_four}\\
+Rescue, Fair & \texttt{escape}, \texttt{optimal}, \texttt{exit\_iff\_fair}, \texttt{no\_uniform\_fair\_bound}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\begin{thebibliography}{9}
+\bibitem{zoo} Shiliu Yezi (十六椰子, A Island phKeaLx). \href{https://rule-wiki.wikidot.com/zoo-rule}{Zoo Rules}. No. 44880434, Rules Horror Archive, revision 37, 12 August 2025. Main text, comments, and author's answers. CC BY-SA 3.0.
+\bibitem{old} Rules Horror Archive. \href{https://rule-wiki.wikidot.com/old:zoo}{Zoo Rules (early version)}. No. 44820505.
+\bibitem{io} Makinson D., van der Torre L. \href{https://doi.org/10.1023/A:1017599526096}{Constraints for Input/Output Logics}. \emph{Journal of Philosophical Logic} 30, 155--185, 2001.
+\bibitem{games} Chatterjee K., Doyen L., Henzinger T. A., Raskin J.-F. \href{https://lmcs.episciences.org/1094}{Algorithms for Omega-Regular Games with Imperfect Information}. \emph{Logical Methods in Computer Science} 3(3:4), 2007.
+\bibitem{graph} Fijalkow N., ed. \href{https://doi.org/10.1017/9781009500678}{Games on Graphs: From Logic and Automata to Algorithms}. Cambridge University Press, 2026, ch. 1, lemma 1.2.
+\end{thebibliography}
