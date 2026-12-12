@@ -1,0 +1,10 @@
+name = "zoo"
+version = "1.0.0"
+defaultTargets = ["Zoo", "audit"]
+
+[[lean_lib]]
+name = "Zoo"
+
+[[lean_exe]]
+name = "audit"
+root = "Main"

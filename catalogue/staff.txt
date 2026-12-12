@@ -1,0 +1,81 @@
+B01|blue|looseRabbit|lureRabbitToLions deferToWhiteLions|catchRabbit approachRabbit|||遇到脱逃的兔子，引往狮区后交给白狮，避开直接接触或捕捉。
+B02|blue|||||singleApeRoad|员工手册将猿区的正常路数记为一条。
+B02|blue|reportedTwoApeRoads reportedRabbitExhibit|leadVisitorsLeft closeApeEntrance||||若接报猿区分岔且展出兔子，引导已入内者走左路并关闭入口。
+B02|blue|reportedTwoApeRoads reportedRabbitExhibit apeZoneCleared|sealApesTenMinutesOrMore||||在上述异常下清场后，猿区至少再封闭十分钟。
+B03|blue|inspectingElephants severeSignMismatch|stopObserving repeatSignDescription||||巡查发现象的外貌严重偏离标牌时，停止观察，反复以牌上形象校准认知。
+B04|blue|drinkShopDuty|checkShelfHourly||||饮料店当班者按小时检查货架。
+B04|blue|drinkShopDuty rabbitBloodAppeared|secureRabbitBloodNow||||饮料店货架凭空出现兔血商品时，立即收妥备用。
+B05|blue||trimRabbitShrubsMonthly minimizeRabbitShade||||每月修剪兔区灌木，尽量消除阴影。
+B06|blue|!normalLionBiteSurvived||||!aquariumExists|未触发白狮袭击后的例外时，手册否认园内有海洋馆。
+B06|blue|!normalLionBiteSurvived colleagueAffirmsAquarium|endConversation|talkAquarium||!familiarColleague|同事坚称有海洋馆时停止交谈，手册否定其原有身份。
+B07|blue|!normalLionBiteSurvived seesAquarium|denyAquariumToSelf leaveAquarium|enterAquarium|||看到海洋馆后自我否认其存在，立即远离，禁止入内。
+B08|blue||feedRabbitEverySevenDays|feedUnlistedSnacks|||按七日间隔喂兔，杜绝清单外的零食。
+B09|blue|rabbitLaughter|tearManualLastPage holdManualPage takePageToElephants discardPageOnGrass|||noLitterBlame|兔区传来非游客的笑声时，依次撕下手册末页、握住、带去象区并丢在草地，手册称同事会理解。
+B10|blue|helpRequested priorBreach lostParty|escortVisitorToLions handOverToLionStaff||||求助者自述违规后与亲友走散时，立即带至狮区并交接给当地员工。
+B10|blue|escortingLostVisitor blackStaffIntervenes|rejectBlackHelp ignoreBlack|||!blackIsColleague|护送途中若黑衣者介入，拒绝并忽略，手册否认其同事身份。
+B11|blue|||||fourLions|手册把四只白狮作为正常基数。
+B11|blue|extraLions|showRabbitBlood|watchExtraLions|||白狮突增至四只以上时展示兔血，避免跟踪多出的个体。
+B11|blue|extraLions firstLionApproaches|splashFirstLion||||向展示兔血后最先奔来的白狮泼洒。
+B11|blue|firstLionSplashed|leaveLions||||泼洒完成后员工立即撤离狮区。
+B12|blue||minimizeRabbitMerchContact|hoardRabbitMerch sortRabbitMerch stockRabbitMerch useRabbitMerch|||避免接触兔周边，禁止私藏、整理、进货和使用。
+B12|blue|rabbitMerchRequested|verifyRecipientMinor||||有人购买兔周边时查验最终持有人的年龄。
+B12|blue|rabbitMerchRequested !minorRecipientConfirmed||sellRabbitMerch|||无法确认持有人未成年时不得售出。
+B13|blue|rabbitEarsEnterElephants|disperseVisitors guardElephantGateUntilChildScreams||||有人戴兔耳进入象区时疏散周边游客，守住入口直至听到区内孩子尖叫。
+B14|blue|symptomsAtMostFiveMinutes||||symptomsNormal|耳鸣、胸闷、偏头痛或眼睛红肿持续不超过五分钟时，手册将其视为正常。
+B14|blue|symptomsOverFiveMinutes|stopWork goLions||||同类症状超过五分钟，停工并尽快赶赴狮区。
+B15|blue||treatWhiteLionsKindly||||平时友善对待白狮。
+B15|blue|fourLionsPresent|||relaxAroundLions|lionsTrainedForContact|恰有四只时可放松戒备，手册称白狮受过亲人训练。
+B15|blue|normalLionBiteSurvived|leaveLions seekAquariumAfterLions|rushToHospital||survivalPromised soonFindAquarium willWearBlack|正常白狮袭击后若当场生还，撤销第六、七条，离开狮区后去找海洋馆。手册预言生还、迅速找到并换上黑衣，劝勿急赴医院。
+R01|red||workNightShift|arriveBefore0030 workAfter0600|arriveSlightlyLate leaveSlightlyEarly|dayDutyUnneeded|红衣班次按零时三十分至清晨六时解释，可略迟到或早退，禁止提前到班或延时工作。
+R02|red|onDuty|checkLeftRoomLampBy0100|||roomsForTravellersAndHomeless|上班后核查水母区左侧临时住客是否在一点前熄灯。
+R02|red|onDuty missed0100LampDeadline lampOn|remindUntilLampOff||switchOffLamp||一点前未关灯且灯仍亮，持续提醒，也有权代为关灯。
+R02|red|onDuty after0115 lampOn|switchOffLamp|keepLampOn|||一点十五分后发现小夜灯仍亮，必须使其熄灭。
+R03|red|drownedElephantInWhaleZone|ignoreDrownedElephant|searchProjectionSwitch||elephantIsProjection|鲸区出现溺亡的象时按投影处理，不探寻开关。
+R04|red|onDuty|patrolHourly|||monitorBroken outagesAndNoiseExpected jellyfishPowerReliable|监控故障期间每小时巡逻。手册将突发停电和怪声视为常态，并称水母区供电可靠。
+R04|red|onDuty uneasy|||restByJellyfish||感到不安可去水母区休息。
+R05|red|guestHasZooMap||||carryingMapNormal|来客持有园区地图被视为正常。
+R05|red|askedAquariumLocation||answerAquariumLocation|||回避海洋馆在动物园中的方位问题。
+R05|red|pressedForAquariumLocation|||endConversationAndWalkAway||对方追问不止时可自行走开。
+R06|red|sundayBeforeShiftEnd|chargeLamp||||周日交班前给水母小夜灯充电。
+R07|red||replaceShelfFoodDaily||||每日更换一次陈列的食品。
+R07|red|foundGoatMeat|storeGoatMeatInWhaleBox|||someoneWillHandleFood|发现陌生的羊肉标签食品，单独移入鲸区收纳箱，留给后续人员处理。
+R08|red|onDuty||leaveAquarium|walkInsideAquarium||当班可在馆内走动，禁止出馆。
+R08|red|onDuty lodgingGuestTriesToLeave before0600|tryToPersuadeGuestToStay||||借宿者试图在清晨六时前离馆时，尽力劝留。
+R08|red|onDuty lodgingGuestTriesToLeave before0600 persuasionFailed|resumeDuties||refrainFromConfrontation declineToFollow||劝留无效则继续值勤，无须与客人冲突或追随。
+R09|red|lodgingGuest blackUniform|denyLodging expelBlackCladGuest||||借宿者穿同款黑色制服时拒绝其留宿，并令其离开。
+R10|red|lodgingGuest hasRabbitMerch guestAsleep|removeRabbitMerch storeMerchInWhaleBox|||guestWillNotAsk|借宿者睡着后取走其兔周边并放入鲸区收纳箱，手册称醒后对方不会追问。
+R11|red|guestStartsChat !chatDelaysLampOff|||chatWithGuest||收到借宿者的交谈请求时，只要不耽误熄灯便可回应。
+R11|red|guestStartsChat chatDelaysLampOff||chatWithGuest|||聊天会延误熄灯时不应继续。
+R11|red|chattingWithGuest||mentionZoo|||与客人交谈时不主动提动物园。
+R11|red|chattingWithGuest guestMentionsZoo|changeSubjectNow||||若客人提及动物园，立即转移话题。
+R12|red||rememberIndependentAquarium|||aquariumIndependent !zooExists|牢记馆方独立运营的说法及其对外部动物园的否认。
+D01|director|workerPresent|acceptWorkerEqually|||zooIssuesBlueOnly|对所有到岗者一视同仁，包括同款黑衣、红衣者，园方自称只发蓝衣。
+D02|director|alone childSoundsOutsideOffice|ignoreChildSounds|showDistress||childSoundsNormal|独处时门外传来小孩哭笑，视作平常，不回应也不显露烦躁。
+D03|director|||allowEmployeePets|||不得允许员工携宠物入园。
+D03|director|employeeInsistsOnPet|assignPersonalResponsibility||waiveFine||员工执意违规时让其承担后果，可免于罚款。
+D04|director||countLionsEveryThreeDays recordChangeFrequency|probeFolderMeaning renameFolder discussFolder|||每三天清点白狮并在指定电子表格记录数量变动频率，不追究目录含义、不改名、不向任何人谈论。
+D05|director||ensurePerforatedMaps useDesignatedMapSupplier keepThreeSpareMaps|||supplierContactInFolder|每张地图须有可撕条，向指定厂商订制，办公室至少备三张。联系资料在指定目录内。
+D06|director||supportElephantGuards tryToMeetDemands avoidProbingDemands|||guardRequestsJustified|即便人员流动频繁或诉求特别，仍善待象区保安，尽力满足并克制追问。
+D07|director|inspection seesRabbitCapture|verifyProperHandling||withholdReprimand avoidQuestioning||巡查见员工捕兔时核实善后，无须责问。
+D07|director|inspection seesDriedJellyfishRecovery|verifyProperHandling||withholdReprimand avoidQuestioning||巡查见员工回收干水母时核实善后，无须责问。
+D07|director|inspection seesLionKilledRabbitRecovery|verifyProperHandling||withholdReprimand avoidQuestioning||巡查见员工收回白狮咬死的兔子时核实善后，无须责问。
+D08|director|lightsDue|keepOfficeLit||||从凌晨一点十五分至六时前，办公室即使无人也应亮灯。
+D08|director|officeBlackout|tearRightHandMap holdStrip leaveOffice|||officeOutageAbnormal|办公室停电时，立即撕下桌右侧备用地图的虚线条，握住并走出办公室。
+D08|director|carryingStripAfterBlackout firstWorkerMet|reportBlackout requestRepair|||firstWorkerWillHelp|出门向遇到的第一位员工报告并请其处理，不限制服颜色或其原有任务，文件声称对方会协助。
+D09|director|||investigateAquariumExistence|||不深究海洋馆是否存在。
+D09|director|seesAquarium|||enterAquarium||看见海洋馆后可以进入。
+D09|director|readingAquariumNotice outsideAquarium|followOuterNotice||||阅读告示时若人在馆外，依门口告示行事，冲突时也按此处置。
+D09|director|readingAquariumNotice insideAquarium|followInnerNotice||||阅读告示时若人在馆内，依内部告示行事，冲突时也按此处置。
+D10|director|||||onlyApeAndLionToysExpected|沙发陈设的基准是猿猴及白狮玩偶。
+D10|director|unexpectedSofaToy|leaveOffice waitForRemovalNotice||||发现山羊、兔或象玩具时离开办公室，等监控人员通知多余玩具消失。
+D11|director||||takeNoonNap||允许午休。
+D11|director|choosesNightDuty|stayAlert|dozeOnNightDuty|||决定值夜则须保持清醒，避免打盹。
+D11|director|unsureOfAlertness||takeNightDuty|||无法保证精神状态时不得接夜班。
+D12|director|monitorBroken|checkCameraForHair||||监控器故障时检查镜头上有无动物毛发。
+D12|director|monitorBroken cameraHasHair||repairWithinOneMonth|useBackupCamera||发现毛发则一个月内暂缓维修，需要时可用自备微型摄像头替代。
+D12|director|backupCameraReported||||cameraCostReimbursed|报告备用摄像头情况后，文件承诺报销相关开销。
+D13|director|driedJellyfishInBin cleanerPresent|notifyCleaner|||driedJellyfishInBinNormal|垃圾桶出现干水母属常态，清洁工过来时提醒对方。
+D14|director|afterOfficeBreach|stayThirteenHours actNormally rememberTwoHumanEyes|leaveOffice lookAtCourier lookAtWorker lookInMirror|||违反前述守则后的十三小时内待在办公室，保持常态，避开直视送餐者、员工和镜子，牢记人的双眼特征。
+D14|director|afterOfficeBreach mealNeeded|orderDelivery askWorkerToBringMeal||||上述期间要用餐时，联系外送并请员工送入办公室。
+D15|director||prioritizeHumanLife|||animalIdentityUncertain|人的生命安全优先，文件提示眼前动物的身份存疑。
+D15|director|animalSacrificeNecessary|protectPeopleAtAnimalCost||||必要时为保障人的安全接受动物损失。

@@ -1,0 +1,40 @@
+N01|visitor|||||!rabbitBloodExists bloodCalledGoat|拾条反复涂改，把兔血改称山羊肉，存疑
+N02|visitor|||||goatExhibitIsElephant drawingHasRabbitEars|拾条混称羊区与大象，旁画兔耳象，仅记录其说法
+N03|visitor|||||crossedRabbitEatsApe|兔食猿之说被划掉且有问号，只保留涂改痕迹
+N03|visitor|inApe||talkStaff leaveApe feedApe|||身在猿区时不与职员交谈、不离区、不喂猿
+N03|visitor|oneApeRoad||enterApe|||只有一条街时不进猿区
+N04|visitor|!aquariumOccupied||enterAquarium|||拾条禁止进入空馆
+N05|visitor|eating|eatGoat|eatOtherFood|||拾条将进食选择限于山羊肉，未要求主动进食
+N06|visitor|inAquarium atNight lightsOff|||stayOvernight|!doorsLocked|拾条称夜间熄灯可留宿，声称门不会上锁
+N07|visitor|||||firstFourLionsAreApes fifthLionIsGoat rabbitsAreElephants blueIsBlack|拾条强调的四组错认，均作为来源陈述
+N08|visitor|||||readerIsElephant|潦草笔迹把读者认作象，身份判定存疑
+N09|visitor|||||writerIsGoat|工整笔迹自称山羊，记录叙述者的自述
+S01|staff||rememberUniform stayCertain|changeUniform revealDoubt||anyUniformColor|保安要求记牢自己的衣色并保持自我认知，不换色，不外露动摇
+S02|staff||trustHumans|trustNonhuman|||保安将信任范围限定为人
+S03|staff|||||rabbitsEatPeople !earWearersEatPeople shadeEatsPeople !prunersEatPeople|保安区分兔与戴耳者、树荫与修枝者的危险性
+S03|staff|||||elephantsEatPeople !observersEatPeople !nonObserversEatPeople lionsEatPeople !glowingJelliesEatPeople|保安把象和白狮列为威胁，排除看象者、未看者及发光水母
+S04|staff|entityBlocked||||entityCries|保安把哭声归于受阻的异物
+S04|staff|entitySucceeded||||entityLaughs|保安把笑声归于得手的异物，不据笑声反推其得手
+S04|staff|seesEntity|retreat|investigateEntity|||发现异物即远离，不追究其身份
+S04|staff|||||unspecifiedOthersUnaware|保安称另一些人尚不知情，指代不明
+S05|staff|unexplainedFood||readFoodLabel relyOnFoodName revealAwareness||foodIsTest|保安称异常上架的食物是试探，不读标签、不依称呼判断、不表露察觉
+S05|staff|unexplainedFood !foodNecessary|ignoreFood||||无需要时忽略异常食物
+S05|staff|unexplainedFood foodNecessary|||buyAsOrdinary eatAsOrdinary||必要时可按平常方式购买和食用
+H01|visitor|||||apesSeeEntity lionsSeeEntity jelliesSootheEntity rabbitsSootheEntity elephantsArePlaythings goatsArePlaythings|遗纸为六种动物分派察觉、安抚或玩物三类关系，未核实
+H02|visitor||trustLions|||lionsBiteRescuable lionsBiteDoomed roarAsWarning roarAsMourning|遗纸劝信白狮，但两种命运都可能挨咬，吼声也有警告与哀悼两解
+H03|visitor|||changeUniform||changingRevealsYou humanVirtuesMarginalia|遗纸警告换衣会暴露，故禁止换装，旁注赞许人的团结、勇气与忠诚
+H04|visitor|||||guardTrustworthy guardOffAt0100|遗纸称象区保安可信，凌晨一点离岗
+H04|visitor|seekingGuard before0100|askGuard||||向象区保安求助应趁其一点下班前
+H04|visitor|!before0100||askGuard|||到达一点即错过遗纸指明的当班求助时间
+H05|visitor|||||entityLikesLight strongerLightAttractionAtNight entityDislikesEnclosure|遗纸把夜间光源与封闭空间分别描述为吸引与排斥因素
+H05|visitor|needsRest|restInDarkClosedRoom||||需要休息时选择无光且封闭的房间
+H06|visitor|||||goatRaw goatEdible|遗纸及批注声称山羊肉是可食生肉，不产生食用许可
+H07|visitor|withApes||||!detectedByEntity|遗纸声称与猿同处不被察觉，没有要求主动靠近
+H08|visitor||rememberHuman|trustImpostor||twoEyesHorizontal eyesFlankNose|按眼睛数目与排列记住人的样貌，勿信冒充者
+H08|visitor|abnormalEyePattern||||observedFigureNotHuman|遗纸把眼睛数量或位置不符的对象判为非人，属其识别主张
+H08|visitor|humanAppearanceChanged||||watchedByEntity|遗纸将人形异常解释为被注视的信号
+H09|visitor|laughingVisitors|ignoreLaughingVisitors|||laughingVisitorsUnaware|遗纸要求忽略发笑的游客，认为他们未察觉异常
+H09|visitor||seekFrightenedVisitors|||frightenedVisitorsAware frightenedVisitorsTrustworthy|寻找同样惊恐的游客，遗纸称这些人知情且可信
+H10|visitor||thankDriedJellies thankDrownedElephants|||jelliesDiedProtectingHumans elephantsDiedProtectingHumans|遗纸要求向干水母与溺亡的象致谢，称其为保护人而死
+H11|visitor|||||exitExists !apeExit apeRouteUnknown|遗纸声称另有出口，否认猿区出口，未说明猿区外通向何处
+H12|visitor||rememberHuman|||human !animalIdentity|遗纸要求维持人的自我认同，拒绝动物身份

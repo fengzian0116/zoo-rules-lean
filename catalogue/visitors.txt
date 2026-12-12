@@ -1,0 +1,61 @@
+V01|visitor|||||noEscapePossible|园方宣称动物无法逃逸，观察记录另存
+V01|visitor|looseRabbit|retreat reportRabbit|approachRabbit touchRabbit|||发现散兔就退避并报告，快速逼近也不接触
+V01|visitor|looseRabbit withChild|takeChildAway||||同行有孩子时带离
+V02|visitor|||||oneApeRoad apesOnly|园方对猿区的常态陈述
+V02|visitor|twoApeRoads rabbitsOnDisplay|takeLeft finishApeQuickly|takeRight|||双路且见兔时取左并尽快结束参观，左右互斥
+V03|visitor|inElephants|verifyOnlyElephants||||逐一辨认体量、扇耳、长鼻、柱腿、非白及无异种
+V03|visitor|||||elephantsLarge fanEars longTrunk pillarLegs notWhite|象的辨认模板
+V04|visitor|||||!rabbitBloodSold|饮品店宣称不出售兔血
+V04|visitor|bloodOnShelf||buyBlood|||即使陈列也不购买
+V05|visitor|inRabbit alone||stayInShade|||单人在兔区不得停在阴影里
+V06|visitor|||||!aquariumExists|园方否认海洋馆存在
+V06|visitor|ticketOffer|refuseTicket|acceptTicket|||拒绝馆票
+V07|visitor|seesAquarium|leaveVicinity callMap|enterAquarium|||见馆就离开附近并拨地图电话，离开当步排除入馆
+V08|visitor|||feedRabbit|feedOtherAnimals||兔子不可喂，其余获准
+V09|visitor|||||!rabbitsLaugh|园方称兔子不笑
+V09|visitor|inRabbit rabbitLaughter|tearStrip holdStrip||||在兔区听见非游客笑声，离区前撕条并持有
+V09|visitor|stripDuty !outsideZoo|holdStrip|surrenderStrip|||此后直到出园持续持有
+V10|visitor|priorBreach lostParty lost seekingShop|reachNearestIn15||||违背前九条且迷路失散，须在一刻钟内到最近饮品店
+V10|visitor|priorBreach lostParty lost atShop bluePresent|tellBlue||||向蓝衣售货员说明
+V10|visitor|priorBreach lostParty lost atShop blackPresent|ignoreBlack||||对黑衣的话不回应
+V10|visitor|priorBreach lostParty lost blueResponds|followBlue goLions|||promisedEscort|由蓝衣领至狮区工作通道
+V10|visitor|rescueDen|hideBehindRock|||lionsHarmless|进入救援点，躲到假山后，文本给出安全承诺
+V10|visitor|rescueDen !allRoar|waitRoar|leaveLions|||等待所有白狮吼叫
+V10|visitor|rescueDen allRoar !extraLions blueEscort|checkBlue leaveLions|||familyAtGate|全吼后由核对过的蓝衣带出，V11 超数分支优先
+V10|visitor|reunitedAtGate|leaveZoo||||会合即出园
+V11|visitor|||||fourLions|白狮常态基数为四
+V11|visitor|rescueDen extraLions|tellLionStaff waitFour|leaveLions|||见超过四头在吼叫时通报并等恢复四头
+V11|visitor|countHold !exactFour|waitFour|leaveLions|||超数后的滞留持续到回到四头
+V12|visitor|childUnder13|||buyAnyToy buyRabbitToy||不超过十二岁可买各类玩具
+V12|visitor|teen boughtRabbitToy|discardWithinMonth||||十三至十七岁买入兔偶后一个月内处理
+V12|visitor|adult||buyRabbitToy|||成年人禁购兔玩具
+V13|visitor|earWearerEnters|skipElephants|enterElephants|||见兔耳者随人流入象区，放弃该区
+V13|visitor|earWearerEnters enteredAnyway||||!remedyOffered|违规后园方不提供救济
+V14|visitor|||||lionsSafe|狮区被标示为避险点
+V14|visitor|unmanageableDanger noHelp|goLions||||危险无法排除又求助无门时尽快赴狮区
+V15|visitor|lostBefore|distrustCompanion||||警惕曾失散的同伴，尤其反复诱导去馆或象区者
+A00|visitor|readDoor|keepReadingSecret|||claimsGovernment claimsOnlyExit|门外告示序言要求隐瞒看得见告示，声称代表政府且出口唯一
+A01|visitor|readDoor atAquariumDoor|enterAquarium wearBlack changeUniform|||doorClaimsEmpty promisesRecognition|进馆领穿黑衣以发出救援信号，门外声称馆内无人
+A02|visitor|readDoor||goLions|||门外告示禁赴狮区
+A03|visitor|readDoor|keepRabbitSign|||rabbitSignalsSafety|维持兔相关标记，散兔、玩具、耳饰或血标签皆算
+A04|visitor|readDoor inElephants||readElephantSign|||在象区不读说明牌
+A05|visitor|readDoor||trustMap followMap|||拒绝地图标语及依令行动
+A05|visitor|readDoor followedMap|checkPerforation tearStrip goRabbit||||已按地图行动时先检查虚线，撕条并去兔区
+A05|visitor|readDoor followedMap inRabbit !stripFed|feedRabbit surrenderStrip concealFeeding||||低调把纸条喂给兔子，交出手中纸条
+A05|visitor|readDoor stripFed !heardLaughter|stayRabbit|leaveRabbit|||喂后等到非游客笑声
+A05|visitor|readDoor stripFed heardLaughter|goApe||leaveRabbit|apeExit|听到笑声后可离开，赴猿区，所称出口在右路
+A05|visitor|readDoor stripFed heardLaughter inApe|takeRight|takeLeft|||到达猿区时按门外路线取右
+I01|visitor|aquariumOccupied||enterAquarium|||有人时禁止进馆
+I01|visitor|inAquarium receivedByStaff readInside|makeExcuse leaveAquarium||||看完馆内告示且此前有人接待时找借口立即离开
+I02|visitor|inAquarium readInside !staffSeen||eatGoat|visit rest takeFreeFood||一直未见工作人员时可参观休息和自取食物，排除山羊肉
+I02|visitor|inAquarium readInside !staffSeen foundGoatMeat|ignoreGoat||||货架上遇到山羊肉标签时忽略
+I03|visitor|inAquarium enteredBefore1600|stayAtMost30||||早于十六时入馆，停留上限三十分钟
+I04|visitor|inAquarium enteredAfter1601|stayAtLeast240||||晚于十六时零一分入馆，停留下限四小时
+I05|visitor|inAquarium||||marineOnly|馆内宣称只陈列海洋生物
+I05|visitor|inWhale swimmingElephant|actAsWhale|makeScene||projectionClaim|把水中象按鲸处理，不声张，告示用投影解释
+I06|visitor|inAquarium|||stayOvernight useLeftRoom||可在水母区左侧临时客房过夜
+I06|visitor|usingRoom beforeSleep|switchOffLamp||||睡前关水母灯
+I07|visitor|inAquarium||||redUniformStaff checksAfter0030|馆内称正式工作人员穿红，过零点半才巡检
+I07|visitor|inAquarium blackClaimsStaff||giveMap giveStripToBlack|talkBlack acceptBlackGuide||可交谈或临时向导，禁止交地图及虚线票条
+I08|visitor|breachedInside||||ownRisk|违反前款后风险自负
+I09|visitor|||||aquariumExists aquariumIndependent|宣称馆存在且独立
